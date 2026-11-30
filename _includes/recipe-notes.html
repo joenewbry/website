@@ -1,0 +1,33 @@
+{%- assign note_slug = page.path | remove_first: "recipes/" | split: "/" | first -%}
+{%- assign notes = site.data.recipe_notes[note_slug] -%}
+<section class="history-notes" id="history-notes">
+<h2>History &amp; notes</h2>
+{%- if notes.size > 0 -%}
+<div class="history-thread">
+{%- for note in notes -%}
+<article class="history-entry">
+{%- if note.type == "voice" -%}
+<p class="history-meta"><span class="history-label">{{ note.label | default: "Voice note" }}</span> · <time{% if note.datetime %} datetime="{{ note.datetime | escape }}"{% endif %}>{{ note.date }}</time></p>
+{%- if note.audio -%}
+{%- assign audio_name = note.audio | split: "/" | last | strip -%}
+{%- if audio_name != "" and audio_name != "." and audio_name != ".." -%}
+<audio controls src="/recipes/notes/audio/{{ audio_name | uri_escape }}"></audio>
+<p class="history-audio-print">Audio file: /recipes/notes/audio/{{ audio_name | escape }}</p>
+{%- endif -%}
+{%- endif -%}
+{%- if note.transcript -%}
+<p class="history-transcript">{{ note.transcript }}</p>
+{%- endif -%}
+{%- else -%}
+<p class="history-meta"><span class="history-label">Note</span> · <time{% if note.datetime %} datetime="{{ note.datetime | escape }}"{% endif %}>{{ note.date }}</time></p>
+{%- if note.text -%}
+<p class="history-text">{{ note.text }}</p>
+{%- endif -%}
+{%- endif -%}
+</article>
+{%- endfor -%}
+</div>
+{%- else -%}
+<p class="history-empty">No notes yet</p>
+{%- endif -%}
+</section>
