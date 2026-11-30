@@ -15,7 +15,7 @@ Edit the one file `recipes/made-counts.json`. Each recipe slug has a number:
 }
 ```
 
-Every recipe page shows `Made N times` under the yield line. The recipe index shows the same count beside that recipe’s link. A slug that is missing from the file counts as 0.
+The count is appended to the recipe name, in the same style as the name: `Spoon Cornbread (1)` in the page heading and `Bacon Mac and Cheese (0)` on the index. A slug that is missing from the file counts as 0.
 
 ## History and notes
 
@@ -51,4 +51,4 @@ Put the recording in `recipes/notes/audio/` and set `audio` to the file name. Le
 
 ## New recipe
 
-Copy an existing recipe folder, including the two includes. Add the slug to `recipes/made-counts.json`, create `recipes/notes/<slug>.json` (`[]` until there is a note), and add an index link that includes `recipe-made-count.html` with that slug.
+Copy an existing recipe folder. Keep `{% include recipe-made-count.html %}` at the end of the heading. Add the slug to `recipes/made-counts.json`, create `recipes/notes/<slug>.json` (`[]` until there is a note), and add an index link with `{% include recipe-made-count.html slug="the-slug" %}` inside the link text.
