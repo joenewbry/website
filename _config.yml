@@ -24,3 +24,4 @@ exclude:
   - Gemfile.lock
   - vendor
   - editor-service
+  - recipes/NOTES.md

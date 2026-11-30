@@ -1,0 +1,6 @@
+{%- assign made_slug = include.slug | append: "" -%}
+{%- if made_slug == "" -%}
+{%- assign made_slug = page.path | remove_first: "recipes/" | split: "/" | first -%}
+{%- endif -%}
+{%- assign made_n = site.data.made_counts[made_slug] | default: 0 -%}
+<p class="made-count">Made {{ made_n }} times</p>
