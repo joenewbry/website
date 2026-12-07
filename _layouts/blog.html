@@ -63,6 +63,6 @@
     </nav>
   </header>
   <main id="main">{{ content }}</main>
-  <footer><a href="/blog/editor/">Write</a> · <a href="/blog/feed.xml">RSS</a> · Written by <a href="/">Joe Newbry</a></footer>
+  <footer><a href="/blog/editor/">Write</a> · <a href="/blog/feed.xml">RSS</a> · {% if page.ai_writer %}Prompted By <a href="/">Joe Newbry</a> | Written By {{ page.ai_writer | escape }}{% else %}Written by <a href="/">Joe Newbry</a>{% endif %}</footer>
 </body>
 </html>
