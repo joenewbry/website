@@ -1,0 +1,106 @@
+*{box-sizing:border-box}
+html{font:17px/1.45 system-ui,sans-serif;color:#222}
+body{margin:0}
+main{max-width:44rem;margin:2rem auto;padding:0 1.2rem}
+h1{line-height:1.1;margin-bottom:.5rem}
+h2{font-size:1.18em;margin-top:1.5rem;margin-bottom:.6rem}
+h3{font-size:1rem;margin:1.2rem 0 .4rem;color:#444}
+a{color:#23553e}
+li{margin:.4em 0}
+ul.list-index{list-style:none;padding:0}
+ul.list-index li{margin:.8em 0}
+ul.list-index a{font-size:1.1em}
+
+.subtitle{color:#555;font-size:.95rem;margin-top:0}
+
+.store-section{margin-bottom:1.8rem;padding:1rem;background:#f9faf8;border-radius:10px;border:1px solid #e2e5e0}
+.store-header{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5rem;margin-bottom:.8rem}
+.store-name{font-size:1.1rem;font-weight:600;color:#23553e;margin:0}
+.store-count{font-size:.9rem;color:#666;white-space:nowrap}
+.store-count .remaining{font-weight:600;color:#23553e}
+.store-count .done{color:#888}
+
+.checks{list-style:none;padding:0;margin:0}
+.checks li{margin:.5em 0}
+.checks label{display:flex;align-items:flex-start;gap:.75em;cursor:pointer;padding:.5rem .4rem;border-radius:6px;transition:background .15s}
+.checks label:hover{background:#f0f2ee}
+.checks label:active{background:#e8ebe5}
+.checks input[type="checkbox"]{
+  flex:none;
+  appearance:none;
+  -webkit-appearance:none;
+  width:1.5rem;
+  height:1.5rem;
+  border:2px solid #23553e;
+  border-radius:4px;
+  background:#fff;
+  cursor:pointer;
+  margin-top:.1rem;
+  position:relative;
+  transition:background .15s,border-color .15s;
+}
+.checks input[type="checkbox"]:checked{
+  background:#23553e;
+  border-color:#23553e;
+}
+.checks input[type="checkbox"]:checked::after{
+  content:'';
+  position:absolute;
+  left:5px;
+  top:1px;
+  width:6px;
+  height:12px;
+  border:solid #fff;
+  border-width:0 2.5px 2.5px 0;
+  transform:rotate(45deg);
+}
+.checks input[type="checkbox"]:focus{
+  outline:2px solid #23553e;
+  outline-offset:2px;
+}
+.checks .item-text{flex:1}
+.checks .item-name{display:block}
+.checks .item-source{display:block;font-size:.85rem;color:#666;margin-top:.15rem}
+.checks label.checked .item-name{text-decoration:line-through;color:#888}
+.checks label.checked .item-source{color:#aaa}
+
+.at-home-callout{background:#fef9e7;border:1px solid #f5e6a3;border-left:4px solid #d4a706;padding:.9rem 1rem;border-radius:6px;margin-bottom:1.5rem}
+.at-home-callout h3{margin:0 0 .4rem;color:#8a6d00;font-size:.95rem}
+.at-home-callout p{margin:0;color:#5c4b00;font-size:.9rem;line-height:1.5}
+
+.recipes-section{margin-top:2rem;padding-top:1.2rem;border-top:1px solid #ddd}
+.recipes-section h2{margin-top:0}
+.recipes-section ul{padding-left:1.3rem}
+.recipes-section li{margin:.5em 0}
+
+.reset-section{margin-top:2rem;padding-top:1rem;border-top:1px solid #eee}
+.reset-btn{
+  background:#f5f5f5;
+  border:1px solid #ccc;
+  padding:.5rem 1rem;
+  border-radius:5px;
+  font-size:.9rem;
+  cursor:pointer;
+  color:#555;
+  transition:background .15s,border-color .15s;
+}
+.reset-btn:hover{background:#eee;border-color:#bbb}
+.reset-btn:active{background:#e0e0e0}
+
+@media (max-width:480px){
+  main{padding:0 .8rem;margin:1rem auto}
+  .checks input[type="checkbox"]{width:1.75rem;height:1.75rem}
+  .checks input[type="checkbox"]:checked::after{left:6px;top:2px;width:7px;height:13px}
+  .checks label{padding:.6rem .3rem;gap:.85rem}
+  .store-section{padding:.8rem}
+}
+
+@media print{
+  html{font:12pt/1.3 Arial,sans-serif}
+  main{margin:0;padding:0;max-width:none}
+  nav{display:none}
+  h1{font-size:18pt;margin:0 0 .1in}
+  .store-section{background:none;border:1px solid #ccc;page-break-inside:avoid}
+  .checks input[type="checkbox"]{width:1rem;height:1rem;border-width:1px}
+  .reset-section{display:none}
+}
