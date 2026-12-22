@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Newbry Family Tree</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Private Family Unlock Gate -->
+  <div id="gate" class="gate">
+    <div class="gate-card">
+      <div class="gate-mark">N</div>
+      <h1>Newbry Family Tree</h1>
+      <p class="gate-sub">Private family archive compiled from Grandpa Burton Cecil Newbry's genealogy records (September 2019). Enter the family passphrase to decrypt and explore.</p>
+      <form id="unlock-form" class="gate-form" autocomplete="off">
+        <label class="sr-only" for="passphrase">Family passphrase</label>
+        <input id="passphrase" type="password" placeholder="Enter family passphrase" required autofocus>
+        <button type="submit" class="btn-primary">Unlock archive</button>
+      </form>
+      <p id="gate-error" class="gate-error" role="alert" hidden></p>
+      <p class="gate-note">Decrypted locally in your browser using AES-256-GCM. No family data is stored in plaintext on this server.</p>
+    </div>
+  </div>
+
+  <!-- Main Interactive App -->
+  <div id="app" class="app" hidden>
+    <!-- Top Floating Controls -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="view-switcher">
+          <button id="view-menu-btn" class="pill-btn view-btn" type="button" aria-haspopup="true" aria-expanded="false">
+            <span id="view-btn-label">Family Tree</span>
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div id="view-menu" class="dropdown-menu" hidden>
+            <button type="button" data-view="fan" class="menu-item active">Fan chart <span class="menu-hint">Radial ancestors</span></button>
+            <button type="button" data-view="pedigree" class="menu-item">All 37 generations <span class="menu-hint">Full lineage</span></button>
+            <button type="button" data-view="directory" class="menu-item">People directory <span class="menu-hint">All 1,585 people</span></button>
+          </div>
+        </div>
+
+        <div class="search-wrap">
+          <svg class="search-icon" width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.6"/><path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input id="search-input" type="search" placeholder="Search 1,585 people, places, stories..." autocomplete="off">
+          <div id="search-results" class="search-results" hidden></div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div id="fan-controls" class="fan-controls">
+          <label class="ring-control" title="Visible generations">
+            <span>Rings</span>
+            <select id="ring-depth">
+              <option value="5">5</option>
+              <option value="6" selected>6</option>
+              <option value="7">7</option>
+            </select>
+          </label>
+          <button id="zoom-out" class="icon-btn" type="button" title="Zoom out">−</button>
+          <button id="zoom-reset" class="icon-btn" type="button" title="Reset view">Reset</button>
+          <button id="zoom-in" class="icon-btn" type="button" title="Zoom in">+</button>
+        </div>
+        <button id="lock-btn" class="icon-btn" type="button" title="Lock archive">Lock</button>
+      </div>
+    </header>
+
+    <!-- Primary Stage -->
+    <main class="stage">
+      <!-- Fan Chart View -->
+      <section id="view-fan" class="view-panel active">
+        <div id="fan-canvas" class="fan-canvas">
+          <svg id="fan-svg" class="fan-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+        <div id="fan-breadcrumb" class="fan-breadcrumb" hidden>
+          <span>Centered on <strong id="fan-center-name"></strong></span>
+          <button id="fan-reset-root" type="button">Back to Joe Newbry</button>
+        </div>
+        <div class="branch-legend">
+          <span class="leg"><i class="dot dot-newbry"></i>Newbry</span>
+          <span class="leg"><i class="dot dot-stone"></i>Stone</span>
+          <span class="leg"><i class="dot dot-brooks"></i>Brooks</span>
+          <span class="leg"><i class="dot dot-bryson"></i>Bryson</span>
+          <span class="leg"><i class="dot dot-baeriswyl"></i>Baeriswyl</span>
+          <span class="leg"><i class="dot dot-boyle"></i>Boyle</span>
+        </div>
+      </section>
+
+      <!-- All 37 Generations Pedigree View -->
+      <section id="view-pedigree" class="view-panel scroll-panel" hidden>
+        <div class="panel-inner">
+          <div class="panel-header">
+            <div>
+              <h2>Direct lineage across 37 generations</h2>
+              <p class="panel-sub">All 301 direct ancestors traced back to 930 AD. Click any person to read their story and records.</p>
+            </div>
+            <div class="filter-pills" id="pedigree-branch-filters"></div>
+          </div>
+          <div id="pedigree-list" class="pedigree-list"></div>
+        </div>
+      </section>
+
+      <!-- Full People Directory View -->
+      <section id="view-directory" class="view-panel scroll-panel" hidden>
+        <div class="panel-inner">
+          <div class="panel-header">
+            <div>
+              <h2>Archive directory</h2>
+              <p class="panel-sub" id="directory-count">Showing 1,585 individuals from Grandpa Newbry's records.</p>
+            </div>
+            <div class="filter-pills" id="directory-filters">
+              <button type="button" class="chip active" data-dir-filter="all">Everyone</button>
+              <button type="button" class="chip" data-dir-filter="ancestors">Direct ancestors</button>
+              <button type="button" class="chip" data-dir-filter="stories">Has biography</button>
+            </div>
+          </div>
+          <div id="directory-grid" class="directory-grid"></div>
+        </div>
+      </section>
+
+      <!-- Stories / Artifacts View -->
+      <section id="view-stories" class="view-panel scroll-panel" hidden>
+        <div class="panel-inner">
+          <div class="panel-header">
+            <div>
+              <h2>Stories and memoirs</h2>
+              <p class="panel-sub">Biographies, first-person memoirs, and family histories preserved by Grandpa Burton Newbry.</p>
+            </div>
+            <div class="filter-pills" id="stories-filters">
+              <button type="button" class="chip active" data-story-filter="ancestors">Direct ancestors</button>
+              <button type="button" class="chip" data-story-filter="all">All stories</button>
+            </div>
+          </div>
+          <div id="stories-grid" class="stories-grid"></div>
+        </div>
+      </section>
+
+      <!-- Timeline View -->
+      <section id="view-timeline" class="view-panel scroll-panel" hidden>
+        <div class="panel-inner">
+          <div class="panel-header">
+            <div>
+              <h2>Family timeline (930–1992)</h2>
+              <p class="panel-sub">503 dated births, marriages, migrations, and milestones across direct ancestors.</p>
+            </div>
+            <div class="filter-pills" id="timeline-era-filters">
+              <button type="button" class="chip active" data-era="all">All eras</button>
+              <button type="button" class="chip" data-era="medieval">900–1599</button>
+              <button type="button" class="chip" data-era="colonial">1600–1775</button>
+              <button type="button" class="chip" data-era="frontier">1776–1899</button>
+              <button type="button" class="chip" data-era="modern">1900–1999</button>
+            </div>
+          </div>
+          <div id="timeline-list" class="timeline-list"></div>
+        </div>
+      </section>
+
+      <!-- Places View -->
+      <section id="view-places" class="view-panel scroll-panel" hidden>
+        <div class="panel-inner">
+          <div class="panel-header">
+            <div>
+              <h2>Places and migrations</h2>
+              <p class="panel-sub">Regions across England, Scotland, Switzerland, Canada, New England, the Midwest, and the Pacific Northwest.</p>
+            </div>
+          </div>
+          <div id="places-grid" class="places-grid"></div>
+        </div>
+      </section>
+
+      <!-- Summary View -->
+      <section id="view-summary" class="view-panel scroll-panel" hidden>
+        <div class="panel-inner">
+          <div class="panel-header">
+            <div>
+              <h2>Archive summary</h2>
+              <p class="panel-sub">Compiled from Grandpa Burton Cecil Newbry's GEDCOM exports shared by Dad and Scott on September 2, 2019.</p>
+            </div>
+          </div>
+          <div id="summary-content" class="summary-content"></div>
+        </div>
+      </section>
+
+      <!-- Right-Side Person Detail Drawer -->
+      <aside id="drawer" class="drawer" aria-label="Person details" hidden>
+        <div class="drawer-header">
+          <div class="drawer-title-group">
+            <div id="drawer-avatar" class="avatar">JN</div>
+            <div>
+              <h2 id="drawer-name" class="drawer-name">Joseph Stone Newbry</h2>
+              <div id="drawer-meta" class="drawer-meta"></div>
+            </div>
+          </div>
+          <div class="drawer-actions">
+            <button id="drawer-center-btn" class="icon-btn small" type="button" title="Center fan chart on this person">Center</button>
+            <button id="drawer-close" class="icon-btn small" type="button" aria-label="Close panel">×</button>
+          </div>
+        </div>
+
+        <nav class="drawer-tabs" role="tablist">
+          <button type="button" role="tab" class="tab-btn active" data-tab="story">Story</button>
+          <button type="button" role="tab" class="tab-btn" data-tab="family">Family</button>
+          <button type="button" role="tab" class="tab-btn" data-tab="sources">Sources</button>
+          <button type="button" role="tab" class="tab-btn" data-tab="notes">Notes</button>
+        </nav>
+
+        <div id="drawer-body" class="drawer-body"></div>
+      </aside>
+    </main>
+
+    <!-- Bottom Floating Pill Bar -->
+    <nav class="bottom-bar" aria-label="Archive sections">
+      <button type="button" class="bottom-pill active" data-bottom="tree">Tree</button>
+      <button type="button" class="bottom-pill" data-bottom="stories">Stories</button>
+      <button type="button" class="bottom-pill" data-bottom="timeline">Timeline</button>
+      <button type="button" class="bottom-pill" data-bottom="places">Places</button>
+      <button type="button" class="bottom-pill" data-bottom="summary">Summary</button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
