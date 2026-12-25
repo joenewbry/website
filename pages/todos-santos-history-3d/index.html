@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Todos Santos, El Pescadero &amp; Cerritos — Interactive 3D Visual History &amp; 2050 Plans</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="canvas-wrap" aria-label="Interactive 3D coastal history of Todos Santos, El Pescadero and Playa Los Cerritos"></div>
+
+  <!-- Top HUD -->
+  <header class="top-hud">
+    <div class="brand-block">
+      <h1>Todos Santos, El Pescadero &amp; Cerritos</h1>
+      <p class="subtitle">Interactive 3D history (1826–2026) &amp; three 2050 development futures</p>
+    </div>
+    <div class="hud-actions">
+      <button id="btn-drop" class="btn btn-primary" type="button">Drop into world</button>
+      <button id="btn-plans" class="btn btn-accent" type="button">2050 development plans</button>
+    </div>
+  </header>
+
+  <!-- Era / Plan Story Card (Top-Left below header) -->
+  <section id="story-card" class="story-card" aria-live="polite">
+    <div class="story-top">
+      <span id="era-year" class="year-pill">1826</span>
+      <span id="era-tag" class="era-tag">Historical era</span>
+    </div>
+    <h2 id="era-title">Mission oasis &amp; mule trails</h2>
+    <p id="era-desc" class="era-desc"></p>
+    <div id="era-stats" class="stat-grid"></div>
+  </section>
+
+  <!-- Walk Mode Banner & Teleport Chips -->
+  <div id="walk-hud" class="walk-hud hidden">
+    <div class="walk-bar">
+      <span class="walk-text">Ground view — Arrow keys / WASD to move, drag to look</span>
+      <button id="btn-exit-walk" class="btn btn-small" type="button">Back to aerial</button>
+    </div>
+    <div class="teleport-row">
+      <button class="tp-btn" data-spot="todos" type="button">Todos Santos</button>
+      <button class="tp-btn" data-spot="gravel" type="button">Gravel plant &amp; Hwy 19</button>
+      <button class="tp-btn" data-spot="pescadero" type="button">El Pescadero farms</button>
+      <button class="tp-btn" data-spot="cerritos" type="button">Playa Los Cerritos</button>
+      <button class="tp-btn" data-spot="desal" type="button">Coastal desal site</button>
+    </div>
+  </div>
+
+  <!-- Mobile D-Pad -->
+  <div id="mobile-dpad" class="mobile-dpad hidden" aria-label="Mobile movement controls">
+    <button class="dpad-btn" data-dir="up" type="button" aria-label="Move forward">▲</button>
+    <div class="dpad-row">
+      <button class="dpad-btn" data-dir="left" type="button" aria-label="Turn left">◀</button>
+      <button class="dpad-btn" data-dir="down" type="button" aria-label="Move back">▼</button>
+      <button class="dpad-btn" data-dir="right" type="button" aria-label="Turn right">▶</button>
+    </div>
+  </div>
+
+  <!-- 3 Development Plans Chooser (appears at end of replay or on button click) -->
+  <div id="plans-modal" class="plans-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="plans-heading">
+    <div class="plans-sheet">
+      <div class="plans-header">
+        <div>
+          <h2 id="plans-heading">Choose a 2050 development path</h2>
+          <p class="plans-sub">Pick one of three futures for Todos Santos, El Pescadero &amp; Cerritos to reshape the 3D world — then drop in and walk around it.</p>
+        </div>
+        <button id="btn-close-plans" class="btn-icon" type="button" aria-label="Close plans">✕</button>
+      </div>
+      <div id="plans-grid" class="plans-grid"></div>
+    </div>
+  </div>
+
+  <!-- Bottom Timeline Scrubber -->
+  <div class="timeline-dock">
+    <button id="btn-play" class="btn btn-play" type="button">Play history</button>
+    <div class="scrubber-wrap">
+      <input id="era-slider" type="range" min="0" max="6" step="1" value="0" aria-label="Timeline era scrubber">
+      <div id="era-ticks" class="era-ticks"></div>
+    </div>
+  </div>
+
+  <footer class="session-footer">
+    Todos Santos · El Pescadero · Cerritos 3D Interactive History · Session df9863f3
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

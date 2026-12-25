@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Todos Santos 3D Shops — Real Costs, Sourcing & Fair-Price Guide</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="canvas-wrap" aria-label="Interactive 3D street of Todos Santos shops"></div>
+
+  <!-- 3D Drop-In Loading Overlay -->
+  <div id="loader-overlay" class="loader-overlay">
+    <div class="loader-card">
+      <div class="loader-title">Todos Santos 3D Street</div>
+      <div id="loader-status" class="loader-status">Dropping shops onto Calle Centenario...</div>
+      <div class="loader-bar-track">
+        <div id="loader-bar-fill" class="loader-bar-fill"></div>
+      </div>
+      <div class="loader-sub">9 shops filmed Dec 23, 2026 · Real sourcing &amp; markup guide</div>
+      <button id="btn-skip-loader" class="btn btn-ghost" type="button">Enter street now</button>
+    </div>
+  </div>
+
+  <!-- Top HUD -->
+  <header class="top-hud">
+    <div class="brand-block">
+      <h1>Todos Santos 3D shop &amp; fair-price guide</h1>
+      <p class="subtitle">Calle Centenario &amp; Juárez · What things really cost when nothing has a price tag</p>
+    </div>
+    <div class="hud-actions">
+      <button id="btn-walk-mode" class="btn btn-primary" type="button">Drop into street</button>
+      <button id="btn-calc" class="btn btn-accent" type="button">Fair-price checker</button>
+      <button id="btn-replay-drop" class="btn btn-secondary" type="button">Replay 3D drop</button>
+    </div>
+  </header>
+
+  <!-- Walk mode hint & mobile D-pad -->
+  <div id="walk-banner" class="walk-banner hidden">
+    <span>Street walk active — Use Arrow keys / WASD to move, drag to look, click any shop to inspect</span>
+    <button id="btn-exit-walk" class="btn btn-small" type="button">Back to aerial</button>
+  </div>
+
+  <div id="mobile-dpad" class="mobile-dpad hidden" aria-label="Mobile movement controls">
+    <button class="dpad-btn dpad-up" data-dir="up" type="button" aria-label="Forward">▲</button>
+    <div class="dpad-row">
+      <button class="dpad-btn dpad-left" data-dir="left" type="button" aria-label="Turn left">◀</button>
+      <button class="dpad-btn dpad-down" data-dir="down" type="button" aria-label="Back">▼</button>
+      <button class="dpad-btn dpad-right" data-dir="right" type="button" aria-label="Turn right">▶</button>
+    </div>
+  </div>
+
+  <!-- Legend pill -->
+  <div class="markup-legend">
+    <span class="dot dot-local"></span> Local artist (1–1.5×)
+    <span class="dot dot-mid"></span> Mexican craft (2–3.5×)
+    <span class="dot dot-high"></span> Tourist / wholesale (4–8×)
+  </div>
+
+  <!-- Right-side Shop Inspector Drawer -->
+  <aside id="shop-drawer" class="shop-drawer hidden" aria-live="polite">
+    <div class="drawer-header">
+      <div>
+        <span id="drawer-badge" class="badge">Shop 1</span>
+        <h2 id="drawer-title">Shop Name</h2>
+        <div id="drawer-meta" class="drawer-meta"></div>
+      </div>
+      <button id="btn-close-drawer" class="btn-icon" type="button" aria-label="Close panel">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="photo-wrap">
+        <img id="drawer-photo" src="" alt="Shop merchandise preview">
+        <div id="drawer-source-pill" class="source-pill"></div>
+      </div>
+      <p id="drawer-summary" class="drawer-summary"></p>
+
+      <div class="pricing-section">
+        <h3>Real cost vs. Todos Santos tourist price</h3>
+        <div class="rate-note">Reference rate: ~20 MXN = $1 USD. All ranges are 2026 field estimates.</div>
+        <div id="drawer-items" class="item-list"></div>
+      </div>
+
+      <div class="tip-box">
+        <strong>How to buy smart here</strong>
+        <p id="drawer-tip"></p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Fair-Price Calculator Modal -->
+  <div id="calc-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="calc-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="calc-title">No-price-tag fair-price checker</h2>
+        <button id="btn-close-calc" class="btn-icon" type="button" aria-label="Close calculator">✕</button>
+      </div>
+      <p class="modal-desc">Vendor just quoted you a number in Todos Santos? Pick the item and enter the quote to see estimated Mexican source cost, markup, and a fair counter-offer.</p>
+      <div class="calc-form">
+        <label>
+          Item category
+          <select id="calc-item"></select>
+        </label>
+        <div class="calc-row">
+          <label>
+            Quoted price
+            <input id="calc-quote" type="number" min="1" step="1" placeholder="e.g. 1200">
+          </label>
+          <label>
+            Currency
+            <select id="calc-currency">
+              <option value="MXN" selected>MXN (Pesos)</option>
+              <option value="USD">USD (Dollars)</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div id="calc-result" class="calc-result"></div>
+    </div>
+  </div>
+
+  <!-- Bottom Shop Strip -->
+  <nav id="shop-strip" class="shop-strip" aria-label="Select a shop along Calle Centenario"></nav>
+
+  <!-- Footer attribution -->
+  <footer class="session-footer">
+    Todos Santos 3D Shop Guide · Filmed Dec 23, 2026 (13 clips) · Session df9863f3
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
