@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "kdf": "PBKDF2-SHA256",
+  "iterations": 200000,
+  "aad": "joenewbry-photobook-2026-v1",
+  "pageCount": 20,
+  "metaFile": "data/meta.enc",
+  "slots": [
+    {
+      "salt": "y0fA00hRmz/k/0fPc7fpog==",
+      "iv": "VYh7HDaU9kUdxvaH",
+      "wrapped": "Ml/I+kThyFPgxbtoYTK21R9+7sJ2XqT4dA5RZrHTYW8U8E8MRulqrxLEQzjf3QGD"
+    },
+    {
+      "salt": "V/laT+PWv5BGA36fwnjOUw==",
+      "iv": "mWLdM2eB+K09zigR",
+      "wrapped": "6l6Dxgc68gwQifxghp2383G17V+minwF83I9vh9uj5m6zkKFmAe01EfVl61vydl5"
+    },
+    {
+      "salt": "HRI+xe9VjkRdR9zAYaZ74g==",
+      "iv": "0nSkL3gSsXJ5C1I4",
+      "wrapped": "IJyRAyBiryRNrbuB9UcxGmVVc0SDifrNxjGsmpdkOXSk+FJXSpIQtd2z9huSbF8d"
+    },
+    {
+      "salt": "Iq21VAz37gr7AuqrZvsTQA==",
+      "iv": "DE91mTbjxbDg2VmB",
+      "wrapped": "/6ZEMA99wvJOvz+kXVI+klN1tBAogifhYZq2x1mhQc9u4NCWuiu5iAFlV4pjeU4b"
+    },
+    {
+      "salt": "DSfmUkuDh6MIQONpNXmsFg==",
+      "iv": "TyUAdQDfzL1+ukhf",
+      "wrapped": "GOmsT7w4tYtqgqVYb0Hpq7DEjWFRYzbPfQhTgoHTqFYmColFfSGJNWB5taMawPTq"
+    }
+  ]
+}

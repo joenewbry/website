@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>2026 Photo Book | Joe Newbry</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f7f5;
+      --border: #e2e2dd;
+      --text: #1f2326;
+      --muted: #61696d;
+      --accent: #245b76;
+      --accent-hover: #1b465c;
+      --danger: #b42318;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    nav { font-size: 15px; color: var(--muted); }
+    nav a { color: var(--accent); text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    h1 {
+      font-size: 32px;
+      line-height: 1.2;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 0 0 6px;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* Gate */
+    .gate-card {
+      max-width: 460px;
+      margin: 48px auto;
+      padding: 32px 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .gate-card h2 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      font-weight: 600;
+    }
+    .gate-card p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 520px) {
+      .field-row { grid-template-columns: 1fr; }
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      font: inherit;
+      font-size: 16px;
+      border: 1px solid #c9cdd0;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+    }
+    input[type="text"]:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+      border-color: var(--accent);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .btn:hover:not(:disabled) {
+      background: #f0f2f3;
+      border-color: #c2c8cc;
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+    .btn-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-active:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+    .gate-submit {
+      width: 100%;
+      padding: 11px 16px;
+      font-size: 16px;
+    }
+    .gate-status {
+      margin: 12px 0 0;
+      font-size: 14px;
+      min-height: 20px;
+      color: var(--muted);
+    }
+    .gate-status.error { color: var(--danger); }
+
+    /* Viewer */
+    .hidden { display: none !important; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .page-select {
+      padding: 8px 12px;
+      font: inherit;
+      font-size: 15px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      max-width: 340px;
+    }
+    .chapters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+    .chapter-btn {
+      padding: 6px 12px;
+      font: inherit;
+      font-size: 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .chapter-btn:hover { background: #ecece7; }
+    .chapter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .stage {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      min-height: 460px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .single-frame {
+      width: 100%;
+      max-width: 920px;
+      text-align: center;
+    }
+    .single-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+      background: #fff;
+    }
+    .spread-frame {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+    @media (max-width: 760px) {
+      .spread-frame { grid-template-columns: 1fr; }
+    }
+    .spread-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.11);
+      background: #fff;
+    }
+    .grid-frame {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .grid-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+      font: inherit;
+      transition: transform 0.12s, box-shadow 0.12s;
+    }
+    .grid-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    }
+    .grid-card img {
+      width: 100%;
+      aspect-ratio: 10 / 8;
+      object-fit: cover;
+      display: block;
+      background: #eee;
+    }
+    .grid-card .caption {
+      padding: 8px 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .page-caption {
+      margin-top: 14px;
+      font-size: 14px;
+      color: var(--muted);
+      text-align: center;
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <nav><a href="/">Joe Newbry</a> / Photo Book / 2026</nav>
+        <h1>2026 Photo Book</h1>
+        <p class="subtitle">20 pages · 36 photographs · January – December 2026</p>
+      </div>
+      <div id="header-actions" class="toolbar-group hidden">
+        <button id="download-pdf" class="btn btn-primary" type="button">Download PDF</button>
+        <button id="lock-btn" class="btn" type="button">Lock</button>
+      </div>
+    </header>
+
+    <section id="gate" class="gate-card" aria-label="Family access">
+      <h2>Family access</h2>
+      <p>Enter your first and last name to open Joe's 2026 photo book.</p>
+      <form id="unlock-form" autocomplete="on">
+        <div class="field-row">
+          <div>
+            <label for="first-name">First name</label>
+            <input id="first-name" name="given-name" type="text" required autocomplete="given-name" placeholder="First">
+          </div>
+          <div>
+            <label for="last-name">Last name</label>
+            <input id="last-name" name="family-name" type="text" required autocomplete="family-name" placeholder="Last">
+          </div>
+        </div>
+        <button id="unlock-btn" class="btn btn-primary gate-submit" type="submit">Open photo book</button>
+        <p id="gate-status" class="gate-status" role="status"></p>
+      </form>
+    </section>
+
+    <section id="viewer" class="hidden" aria-label="Photo book viewer">
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <button id="prev-btn" class="btn" type="button">Previous</button>
+          <button id="next-btn" class="btn" type="button">Next</button>
+          <select id="page-select" class="page-select" aria-label="Jump to page"></select>
+          <span id="page-counter" class="subtitle"></span>
+        </div>
+        <div class="toolbar-group" role="group" aria-label="View mode">
+          <button id="mode-single" class="btn btn-active" type="button">Single page</button>
+          <button id="mode-spread" class="btn" type="button">Spread</button>
+          <button id="mode-grid" class="btn" type="button">Grid overview</button>
+        </div>
+      </div>
+
+      <div id="chapters" class="chapters" role="navigation" aria-label="Chapters"></div>
+
+      <div id="stage" class="stage"></div>
+      <p id="page-caption" class="page-caption"></p>
+    </section>
+
+    <footer>
+      <span>Private family edition · End-to-end encrypted in browser</span>
+      <span>Session dcd783eb-ea0e-456d-b6c6-2e6580ae88a8</span>
+    </footer>
+  </main>
+
+  <script>
+    const SESSION_KEY = "joenewbry_photobook_2026_key_b64";
+    const state = {
+      manifest: null,
+      cryptoKey: null,
+      pages: [],
+      pdfFile: null,
+      pageIndex: 0,
+      mode: "single",
+      objectUrls: new Map(),
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function normalizeName(first, last) {
+      return `${first} ${last}`.toLowerCase().replace(/[^a-z\s]/g, "").replace(/\s+/g, " ").trim();
+    }
+
+    function b64ToBytes(str) {
+      const bin = atob(str);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    function bytesToB64(bytes) {
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    async function decryptBuffer(cryptoKey, buf) {
+      const bytes = new Uint8Array(buf);
+      const iv = bytes.slice(0, 12);
+      const ct = bytes.slice(12);
+      return crypto.subtle.decrypt({ name: "AES-GCM", iv }, cryptoKey, ct);
+    }
+
+    async function unwrapMasterKey(normalizedName, manifest) {
+      const enc = new TextEncoder();
+      const baseKey = await crypto.subtle.importKey(
+        "raw",
+        enc.encode(normalizedName),
+        "PBKDF2",
+        false,
+        ["deriveKey"]
+      );
+      const aad = enc.encode(manifest.aad);
+      for (const slot of manifest.slots) {
+        const kek = await crypto.subtle.deriveKey(
+          {
+            name: "PBKDF2",
+            salt: b64ToBytes(slot.salt),
+            iterations: manifest.iterations,
+            hash: "SHA-256",
+          },
+          baseKey,
+          { name: "AES-GCM", length: 256 },
+          false,
+          ["decrypt"]
+        );
+        try {
+          const rawMaster = await crypto.subtle.decrypt(
+            { name: "AES-GCM", iv: b64ToBytes(slot.iv), additionalData: aad },
+            kek,
+            b64ToBytes(slot.wrapped)
+          );
+          return new Uint8Array(rawMaster);
+        } catch (_) {
+          // Try next slot
+        }
+      }
+      return null;
+    }
+
+    async function loadManifest() {
+      if (!state.manifest) {
+        const res = await fetch("data/manifest.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("Could not load photo book manifest.");
+        state.manifest = await res.json();
+      }
+      return state.manifest;
+    }
+
+    async function getPageUrl(idx) {
+      if (state.objectUrls.has(idx)) return state.objectUrls.get(idx);
+      const page = state.pages[idx];
+      const res = await fetch(page.file);
+      if (!res.ok) throw new Error(`Failed to fetch page ${page.page}`);
+      const plain = await decryptBuffer(state.cryptoKey, await res.arrayBuffer());
+      const url = URL.createObjectURL(new Blob([plain], { type: "image/jpeg" }));
+      state.objectUrls.set(idx, url);
+      return url;
+    }
+
+    function buildControls() {
+      const select = $("page-select");
+      select.innerHTML = "";
+      state.pages.forEach((p, i) => {
+        const opt = document.createElement("option");
+        opt.value = String(i);
+        opt.textContent = `${p.page} · ${p.title}`;
+        select.appendChild(opt);
+      });
+
+      const chaptersEl = $("chapters");
+      chaptersEl.innerHTML = "";
+      const seen = new Set();
+      state.pages.forEach((p, i) => {
+        if (seen.has(p.chapter)) return;
+        seen.add(p.chapter);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chapter-btn";
+        btn.textContent = p.chapter;
+        btn.dataset.chapter = p.chapter;
+        btn.addEventListener("click", () => {
+          state.pageIndex = i;
+          if (state.mode === "grid") setMode("single");
+          else render();
+        });
+        chaptersEl.appendChild(btn);
+      });
+    }
+
+    function setMode(mode) {
+      state.mode = mode;
+      ["single", "spread", "grid"].forEach((m) => {
+        $(`mode-${m}`).classList.toggle("btn-active", m === mode);
+      });
+      render();
+    }
+
+    async function render() {
+      const total = state.pages.length;
+      const current = state.pages[state.pageIndex];
+      $("page-select").value = String(state.pageIndex);
+
+      document.querySelectorAll(".chapter-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.chapter === current.chapter);
+      });
+
+      const stage = $("stage");
+      stage.innerHTML = "";
+
+      if (state.mode === "single") {
+        $("page-counter").textContent = `Page ${current.page} of ${total}`;
+        $("prev-btn").disabled = state.pageIndex === 0;
+        $("next-btn").disabled = state.pageIndex === total - 1;
+        const wrap = document.createElement("div");
+        wrap.className = "single-frame";
+        const img = document.createElement("img");
+        img.alt = current.title;
+        img.src = await getPageUrl(state.pageIndex);
+        wrap.appendChild(img);
+        stage.appendChild(wrap);
+        $("page-caption").textContent = current.title;
+        if (state.pageIndex + 1 < total) getPageUrl(state.pageIndex + 1).catch(() => {});
+      } else if (state.mode === "spread") {
+        let leftIdx = state.pageIndex;
+        let rightIdx = null;
+        if (leftIdx === 0 || leftIdx === total - 1) {
+          rightIdx = null;
+        } else {
+          if (leftIdx % 2 === 0) leftIdx -= 1;
+          rightIdx = leftIdx + 1 < total - 1 ? leftIdx + 1 : null;
+        }
+        $("prev-btn").disabled = leftIdx === 0;
+        $("next-btn").disabled = (rightIdx ?? leftIdx) >= total - 1;
+        $("page-counter").textContent = rightIdx !== null
+          ? `Pages ${state.pages[leftIdx].page}–${state.pages[rightIdx].page} of ${total}`
+          : `Page ${state.pages[leftIdx].page} of ${total}`;
+
+        if (rightIdx === null) {
+          const wrap = document.createElement("div");
+          wrap.className = "single-frame";
+          const img = document.createElement("img");
+          img.alt = state.pages[leftIdx].title;
+          img.src = await getPageUrl(leftIdx);
+          wrap.appendChild(img);
+          stage.appendChild(wrap);
+          $("page-caption").textContent = state.pages[leftIdx].title;
+        } else {
+          const wrap = document.createElement("div");
+          wrap.className = "spread-frame";
+          const [u1, u2] = await Promise.all([getPageUrl(leftIdx), getPageUrl(rightIdx)]);
+          [leftIdx, rightIdx].forEach((idx, j) => {
+            const img = document.createElement("img");
+            img.alt = state.pages[idx].title;
+            img.src = j === 0 ? u1 : u2;
+            wrap.appendChild(img);
+          });
+          stage.appendChild(wrap);
+          $("page-caption").textContent = `${state.pages[leftIdx].title}  |  ${state.pages[rightIdx].title}`;
+        }
+      } else {
+        $("page-counter").textContent = `All ${total} pages`;
+        $("prev-btn").disabled = true;
+        $("next-btn").disabled = true;
+        $("page-caption").textContent = "Click any page to open it full size.";
+        const grid = document.createElement("div");
+        grid.className = "grid-frame";
+        state.pages.forEach((p, i) => {
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "grid-card";
+          const img = document.createElement("img");
+          img.alt = p.title;
+          const cap = document.createElement("div");
+          cap.className = "caption";
+          cap.textContent = `${p.page}. ${p.title}`;
+          card.appendChild(img);
+          card.appendChild(cap);
+          card.addEventListener("click", () => {
+            state.pageIndex = i;
+            setMode("single");
+          });
+          grid.appendChild(card);
+          getPageUrl(i).then((url) => { img.src = url; });
+        });
+        stage.appendChild(grid);
+      }
+    }
+
+    async function unlockWithRawKey(rawMaster) {
+      const manifest = await loadManifest();
+      state.cryptoKey = await crypto.subtle.importKey(
+        "raw",
+        rawMaster,
+        { name: "AES-GCM" },
+        false,
+        ["decrypt"]
+      );
+      const metaRes = await fetch(manifest.metaFile, { cache: "no-store" });
+      const metaPlain = await decryptBuffer(state.cryptoKey, await metaRes.arrayBuffer());
+      const meta = JSON.parse(new TextDecoder().decode(metaPlain));
+      state.pages = meta.pages;
+      state.pdfFile = meta.pdf;
+
+      $("gate").classList.add("hidden");
+      $("viewer").classList.remove("hidden");
+      $("header-actions").classList.remove("hidden");
+      buildControls();
+      await render();
+    }
+
+    $("unlock-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const status = $("gate-status");
+      const btn = $("unlock-btn");
+      status.classList.remove("error");
+      status.textContent = "Checking name...";
+      btn.disabled = true;
+      try {
+        const norm = normalizeName($("first-name").value, $("last-name").value);
+        const manifest = await loadManifest();
+        const rawMaster = await unwrapMasterKey(norm, manifest);
+        if (!rawMaster) {
+          status.classList.add("error");
+          status.textContent = "Name not on the family list. Check spelling and try again.";
+          return;
+        }
+        sessionStorage.setItem(SESSION_KEY, bytesToB64(rawMaster));
+        await unlockWithRawKey(rawMaster);
+      } catch (err) {
+        status.classList.add("error");
+        status.textContent = err.message || "Could not unlock photo book.";
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    $("prev-btn").addEventListener("click", () => {
+      if (state.mode === "spread") {
+        state.pageIndex = state.pageIndex <= 2 ? 0 : (state.pageIndex % 2 === 1 ? state.pageIndex - 2 : state.pageIndex - 1);
+      } else if (state.pageIndex > 0) {
+        state.pageIndex -= 1;
+      }
+      render();
+    });
+
+    $("next-btn").addEventListener("click", () => {
+      const last = state.pages.length - 1;
+      if (state.mode === "spread") {
+        if (state.pageIndex === 0) state.pageIndex = 1;
+        else state.pageIndex = Math.min(last, state.pageIndex + 2);
+      } else if (state.pageIndex < last) {
+        state.pageIndex += 1;
+      }
+      render();
+    });
+
+    $("page-select").addEventListener("change", (e) => {
+      state.pageIndex = Number(e.target.value);
+      if (state.mode === "grid") setMode("single");
+      else render();
+    });
+
+    $("mode-single").addEventListener("click", () => setMode("single"));
+    $("mode-spread").addEventListener("click", () => setMode("spread"));
+    $("mode-grid").addEventListener("click", () => setMode("grid"));
+
+    $("download-pdf").addEventListener("click", async () => {
+      const btn = $("download-pdf");
+      btn.disabled = true;
+      btn.textContent = "Preparing PDF...";
+      try {
+        const res = await fetch(state.pdfFile);
+        const plain = await decryptBuffer(state.cryptoKey, await res.arrayBuffer());
+        const url = URL.createObjectURL(new Blob([plain], { type: "application/pdf" }));
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "Joe-Newbry-2026-Photo-Book.pdf";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Download PDF";
+      }
+    });
+
+    $("lock-btn").addEventListener("click", () => {
+      sessionStorage.removeItem(SESSION_KEY);
+      state.objectUrls.forEach((u) => URL.revokeObjectURL(u));
+      state.objectUrls.clear();
+      location.reload();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if ($("viewer").classList.contains("hidden")) return;
+      if (e.key === "ArrowLeft" && !$("prev-btn").disabled) $("prev-btn").click();
+      if (e.key === "ArrowRight" && !$("next-btn").disabled) $("next-btn").click();
+    });
+
+    // Resume unlocked session if already authenticated in this tab
+    const saved = sessionStorage.getItem(SESSION_KEY);
+    if (saved) {
+      unlockWithRawKey(b64ToBytes(saved)).catch(() => sessionStorage.removeItem(SESSION_KEY));
+    }
+  </script>
+</body>
+</html>
